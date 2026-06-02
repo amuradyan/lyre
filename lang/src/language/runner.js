@@ -1,13 +1,15 @@
 import { tokenize, desugar } from './tokenizer.js';
 import { evaluate } from './evaluator.js';
 
+const isGen = (x) => typeof x?.next === 'function';
+
 export function* compute(code) {
   const tokens = desugar(tokenize(code));
 
-  const isGen = (x) => typeof x?.next === 'function';
-
   for (const expr of tokens) {
-    const value = evaluate(expr);
+    const isPatchForm = Array.isArray(expr) && expr[0] === 'patch';
+    const wrapped = isPatchForm ? expr : ['patch', [], expr];
+    const value = evaluate([wrapped]);
 
     if (isGen(value)) {
       yield* value;
