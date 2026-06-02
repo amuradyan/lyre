@@ -1,0 +1,8 @@
+; bandpass on a sawtooth at A4
+; passes 500-1500 Hz - keeps the 2nd and 3rd harmonics, cuts fundamental and highs
+; applied to a 3-second gated sawtooth
+
+(let
+    (bandpass (patch (top bottom source)
+                (lowpass top (highpass bottom source))))
+  (bandpass 1500 500 (gate 3 (sawtooth A4))))

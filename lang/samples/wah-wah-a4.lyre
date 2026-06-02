@@ -1,8 +1,22 @@
 ; wah-wah on a sawtooth at A4
-; cutoff sweeps between 200 Hz and 2000 Hz at 3 Hz, applied to a 3-second gated sawtooth
+; bandpass center sweeps between 200 Hz and 2000 Hz at 3 Hz
+; fixed bandwidth of 200 Hz around the swept center
+; applied to a 3-second gated sawtooth
 
-(let (wah-wah (patch (top bottom rate source)
-                (let (center (/ (+ top bottom) 2)
-                      swing  (/ (- top bottom) 2))
-                  (lowpass (+ center (* (sine rate) swing)) source))))
-  (wah-wah 2000 200 3 (gate 3 (sawtooth A4))))
+(let
+  (bandpass (patch (top bottom source)
+        (lowpass top (highpass bottom source)))
+   wah-wah (patch (top bottom rate source)
+        (let
+          (center (/ (+ top bottom) 2)
+           swing  (/ (- top bottom) 2)
+           width  200
+           top    (+ center (/ width 2))
+           bottom (- center (/ width 2)))
+
+          (bandpass
+            (+ top (* (sine rate) swing))
+            (+ bottom (* (sine rate) swing))
+            source))))
+
+  (wah-wah 2000 200 3 (gate 3 (sawtooth G2))))
