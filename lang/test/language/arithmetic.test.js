@@ -13,6 +13,17 @@ assert.equal(eval_("(/ 20 4)"), 5, "(/ 20 4) should be 5");
 
 assert.equal(eval_("(+ (* 3 4) (- 10 5))"), 17, "nested arithmetic");
 
+assert.equal(eval_("(+ 1 2 3 4)"), 10, "+ folds over many operands");
+assert.equal(eval_("(* 2 3 4)"), 24, "* folds over many operands");
+assert.equal(eval_("(- 10 3 2)"), 5, "- left-folds: ((10 - 3) - 2)");
+assert.equal(eval_("(/ 20 2 5)"), 2, "/ left-folds: ((20 / 2) / 5)");
+
+assert.equal(eval_("(* 2 -4)"), -8, "negative literal -4 needs no unary form");
+assert.equal(eval_("(+ -4 -6)"), -10, "negative literals add directly");
+
+assert(Number.isNaN(eval_("(- 1)")), "unary (- 1) folds against nothing and yields NaN for now");
+assert(Number.isNaN(eval_("(+ 1)")), "unary (+ 1) yields NaN for now");
+
 const gen1 = eval_("(+ (sine 440) 0.5)");
 assert(gen1 && typeof gen1.next === 'function', "(+ generator number) should return a generator");
 const sample1 = gen1.next().value;

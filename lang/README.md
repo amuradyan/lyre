@@ -270,7 +270,7 @@ The Lyre language currently supports these operations:
 - `(lowpass cutoff source ...)` - Low-pass filter. Cutoff in Hz, can be a number or generator for modulation
 - `(highpass cutoff source ...)` - High-pass filter. Same cutoff rules as lowpass
 - `(flat value)` - Constant signal, yields the same value forever
-- `(+ a b)`, `(- a b)`, `(* a b)`, `(/ a b)` - Arithmetic on numbers or sample-by-sample on generators
+- `(+ a b ...)`, `(- a b ...)`, `(* a b ...)`, `(/ a b ...)` - Arithmetic on numbers or sample-by-sample on generators. Variadic, left-folded /`(/ a b c)` is `((a / b) / c)`/; written with two or more operands - a negative is the literal `-4`, not `(- 4)`
 
 **Syntactic sugar:**
 - `-(expr1 expr2 ...)` - Shorthand for `(sequence expr1 expr2 ...)`

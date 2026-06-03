@@ -1,15 +1,22 @@
 const isGen = (x) => typeof x?.next === 'function';
 
 /**
- * Sample-by-sample arithmetic on numbers or generators.
- * When both operands are numbers, returns a number.
- * When either is a generator, returns a generator yielding tupled results.
- * @param {Array} args - [a, b] where each can be a number or generator
+ * Variadic sample-by-sample arithmetic, left-folded over the operands.
+ * `(/ a b c)` folds as `((a / b) / c)`. A negative value is written as the
+ * literal `-4`, not as a unary `(- 4)` - a lone operand folds against
+ * `undefined` and yields `NaN`.
+ * When all operands are numbers, returns a number.
+ * When any operand is a generator, returns a generator yielding tupled results.
+ * @param {Array} args - Operands, each a number or generator
  * @param {Function} op - Binary operation (a, b) => result
  * @returns {number|Generator}
  */
 export function arithmetic(args, op) {
-  const [a, b] = args;
+  if (args.length < 2) return combine(args[0], args[1], op);
+  return args.reduce((acc, operand) => combine(acc, operand, op));
+}
+
+function combine(a, b, op) {
   if (!isGen(a) && !isGen(b)) return op(a, b);
   return arithmeticGen(a, b, op);
 }

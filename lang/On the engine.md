@@ -69,7 +69,7 @@ Take a tupled source and yield a transformed tupled signal of the same length:
 - `gain(source, level)` - multiplies every sample by `level`
 - `lowpass(source, cutoff)` - first-order low-pass filter. Cutoff can be a number or a tupled generator for filter sweeps and wobbles.
 - `highpass(source, cutoff)` - first-order high-pass filter. Same cutoff rules.
-- `+ - * /` - sample-by-sample arithmetic. Operates as a **shaper** when one operand is a scalar /tremolo depth, DC offset/ and as a **combiner** when both are signals /ring modulation, signal sums/. Each operand can be a number or a tupled generator.
+- `+ - * /` - sample-by-sample arithmetic, variadic and left-folded /`(/ a b c)` is `((a / b) / c)`/. Operates as a **shaper** when an operand is a scalar /tremolo depth, DC offset/ and as a **combiner** when operands are signals /ring modulation, signal sums/. Each operand can be a number or a tupled generator. Written with two or more operands - a negative is the literal `-4`, not a unary `(- 4)`.
 
 ### Combinators
 
@@ -161,7 +161,7 @@ Same primitives as the audio path - `gate`, `envelope`, arithmetic - but wired f
 - `harmony(...sources)` - variadic tupled → tupled. Sums without normalization
 - `mix(...sources)` - variadic tupled → tupled. Sums normalized by voice count
 - `sequence(...sources)` - variadic tupled → tupled. One after another
-- `+ - * /` - 2 args, each number or tupled → number or tupled. Sample-by-sample when any operand is a generator
+- `+ - * /` - 2+ args, left-folded, each number or tupled → number or tupled. Sample-by-sample when any operand is a generator
 
 ### Lyre prelude additions
 
