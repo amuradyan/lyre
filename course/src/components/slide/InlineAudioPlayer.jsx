@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { trackPlay } from '../../toolbox/analytics.js';
 
 export default function InlineAudioPlayer({ src }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -11,6 +12,7 @@ export default function InlineAudioPlayer({ src }) {
         audioRef.current.currentTime = 0;
         setIsPlaying(false);
       } else {
+        trackPlay('audio-sample');
         audioRef.current.play();
         setIsPlaying(true);
       }

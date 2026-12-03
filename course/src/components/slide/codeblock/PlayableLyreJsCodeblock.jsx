@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import CodeEditor from './CodeEditor.jsx';
 import { createAudioContext } from '../../../toolbox/audioPlayer.js';
+import { trackPlay } from '../../../toolbox/analytics.js';
 
 export default function PlayableLyreJsCodeblock({ code, readOnly = false }) {
   const [userCode, setUserCode] = useState(code);
@@ -72,8 +73,12 @@ export default function PlayableLyreJsCodeblock({ code, readOnly = false }) {
   };
 
   const handlePlayPause = useCallback(() => {
-    if (isPlaying) stop();
-    else playCode();
+    if (isPlaying) {
+      stop();
+    } else {
+      trackPlay('lyre-js');
+      playCode();
+    }
   }, [isPlaying, userCode]);
 
   useEffect(() => {

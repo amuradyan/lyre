@@ -4,6 +4,7 @@ import TestResults from './tests/TestResults.jsx';
 import { executeMarkdownTest } from '../../../toolbox/tests/testRunner.js';
 import { bundleTabs } from '../../../toolbox/code/moduleBundler.js';
 import { createAudioContext } from '../../../toolbox/audioPlayer.js';
+import { trackPlay } from '../../../toolbox/analytics.js';
 import { saveCodeBlock, loadCodeBlock, saveHintState, loadHintState } from '../../../toolbox/slides/progressTracker.js';
 import { mergeHintsIntoEdited } from '../../../toolbox/code/hintMerger.js';
 
@@ -163,6 +164,7 @@ export default function TabbedCodeblock({ blocks, savedCodes, groupPlayable, sli
     if (isPlaying) {
       stop();
     } else {
+      trackPlay('tabbed');
       playCode();
     }
   }, [isPlaying, bundledCode]);

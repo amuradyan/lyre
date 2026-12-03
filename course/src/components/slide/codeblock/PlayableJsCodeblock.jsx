@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import CodeEditor from './CodeEditor.jsx';
 import { createAudioContext } from '../../../toolbox/audioPlayer.js';
+import { trackPlay } from '../../../toolbox/analytics.js';
 
 export default function PlayableJsCodeblock({ code, readOnly = false, slideId, blockIndex }) {
   const getStorageKey = () => slideId && blockIndex !== undefined ? `playable-${slideId}-${blockIndex}` : null;
@@ -78,6 +79,7 @@ export default function PlayableJsCodeblock({ code, readOnly = false, slideId, b
     if (isPlaying) {
       stop();
     } else {
+      trackPlay('js');
       playCode();
     }
   }, [isPlaying, userCode]);

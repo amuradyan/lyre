@@ -2,8 +2,17 @@ import { useState, useEffect, useCallback } from 'react';
 import LyreCodeblock from '../components/slide/codeblock/LyreCodeblock.jsx';
 import Playlist from '../components/Playlist.jsx';
 import DocContent from '../components/DocContent.jsx';
+import { usePageView } from '../toolbox/analytics.js';
 import pachelbelsCanonPlain from '../assets/examples/pachelbels-canon-in-d-plain.lyre?raw';
 import pachelbelsCanonCode from '../assets/examples/pachelbels-canon-in-d.lyre?raw';
+
+const homePage = { path: '/', title: 'Lyre: a musical lisp' };
+
+const docPages = {
+  '#on-the-language': { path: '/on-the-language', title: 'On the language' },
+  '#on-the-engine': { path: '/on-the-engine', title: 'On the engine' },
+  '#on-modules-and-lambdas': { path: '/on-modules-and-lambdas', title: 'On modules and lambdas' }
+};
 
 const sections = [
   {
@@ -147,6 +156,10 @@ export default function Index() {
   }, []);
 
   const current = sections[carouselIndex];
+  const page = docPages[currentHash] ?? homePage;
+
+  usePageView(page.path, page.title);
+
   const docPath =
     currentHash === '#on-the-language' ? '../lang/On the language.md'
       : currentHash === '#on-the-engine' ? '../lang/On the engine.md'

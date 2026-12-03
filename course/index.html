@@ -9,13 +9,29 @@
 
   <!-- GA_START -->
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5P08CPQKLK"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    (function () {
+      var consentZones = [
+        'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik', 'Atlantic/Faroe',
+        'Asia/Nicosia', 'Asia/Famagusta', 'Arctic/Longyearbyen',
+        'Indian/Reunion', 'Indian/Mayotte',
+        'America/Martinique', 'America/Guadeloupe', 'America/Cayenne', 'America/Marigot'
+      ];
+      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var needsConsent = !zone || zone.indexOf('Europe/') === 0 || consentZones.indexOf(zone) !== -1;
 
-    gtag('config', 'G-5P08CPQKLK');
+      if (needsConsent) return;
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-5P08CPQKLK', { send_page_view: false });
+
+      document.head.appendChild(Object.assign(document.createElement('script'), {
+        async: true,
+        src: 'https://www.googletagmanager.com/gtag/js?id=G-5P08CPQKLK'
+      }));
+    })();
   </script>
   <!-- GA_END -->
 </head>

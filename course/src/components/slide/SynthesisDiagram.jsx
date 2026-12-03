@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { trackPlay } from '../../toolbox/analytics.js';
 
 const oscillators = [
   { harm: 1, freq: '233 Hz', amp: '100%', db: '0 dB', note: 'A#3' },
@@ -27,6 +28,7 @@ export default function SynthesisDiagram() {
       audioRef.current.currentTime = 0;
       setIsPlaying(false);
     } else {
+      trackPlay('synthesis-sample');
       audioRef.current.play().catch(err => {
         console.error('Audio playback error:', err);
         setIsPlaying(false);

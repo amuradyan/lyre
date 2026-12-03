@@ -9,6 +9,7 @@ import { parseMarkdown } from '../../toolbox/slides/slideParser.js';
 import SlideNavigator from './SlideNavigator.jsx';
 import InfoPlaque from './KeyboardShortcutsModal.jsx';
 import { SLIDES } from '../../toolbox/slides/slides.js';
+import { trackEvent, usePageView } from '../../toolbox/analytics.js';
 import WaveSuperposition from './WaveSuperposition.jsx';
 import HarmonicBuilder from './HarmonicBuilder.jsx';
 import SpectrumAnalyzer from './SpectrumAnalyzer.jsx';
@@ -252,6 +253,20 @@ export default function SlideExperimental({ initialMarkdownPath, stripMermaid = 
     if (!mdPath) return null;
     const slide = SLIDES.find(s => mdPath.endsWith(s.path.replace('./notes/Lyre/', '')));
     return slide?.chapter || null;
+  }, [mdPath]);
+
+  const slideSlug = pathToSlug(mdPath);
+  const slideName = mdPath.split('/').pop().replace(/\.md$/, '').replace(/^\d+\s+/, '');
+
+  usePageView(`/walkthrough/${slideSlug}`, slideName);
+
+  useEffect(() => {
+    trackEvent('slide_view', {
+      curriculum: getCurriculumFromPath(mdPath),
+      chapter: currentChapter,
+      slide_index: extractSlideIndex(mdPath),
+      slide_slug: slideSlug
+    });
   }, [mdPath]);
 
   useEffect(() => {
