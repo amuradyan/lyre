@@ -156,9 +156,10 @@ export default function Index() {
   }, []);
 
   const current = sections[carouselIndex];
-  const page = docPages[currentHash] ?? homePage;
+  const isLeavingForWalkthrough = currentHash === '#walkthrough' || currentHash.startsWith('#walkthrough/');
+  const page = isLeavingForWalkthrough ? null : docPages[currentHash] ?? homePage;
 
-  usePageView(page.path, page.title);
+  usePageView(page?.path, page?.title);
 
   const docPath =
     currentHash === '#on-the-language' ? '../lang/On the language.md'

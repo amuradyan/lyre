@@ -18,6 +18,6 @@ export const trackPlay = (block) => trackEvent('code_play', { block });
 
 export const usePageView = (path, title) => {
   useEffect(() => {
-    trackPageView(path, title);
+    if (path) trackPageView(path, title);
   }, [path, title]);
 };
