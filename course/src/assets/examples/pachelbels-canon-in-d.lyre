@@ -6,9 +6,10 @@
    qF#5 697.94    qG5  739.45) ; and baroque frequencies
 
   ; The sequence below is the music to be played
-  =( ; mixing the base and the melody sequence
-    ::qD3
-    -(qA5: |  𝄩: qF#5: qG5: qA5: | 𝄩: qF#5: qG5:))
-  =(
-    ::qA2
-    -(qA5: qA4: qB4: qC#5: | qD5: qE5: qF#5: qG5:)))
+  -(
+    =( ; mixing the base and the melody sequence
+      ::qD3
+      -(qA5: |  𝄩: qF#5: qG5: qA5: | 𝄩: qF#5: qG5:))
+    =(
+      ::qA2
+      -(qA5: qA4: qB4: qC#5: | qD5: qE5: qF#5: qG5:))))

@@ -97,7 +97,7 @@ This is the only route to fractional ticks short of writing `(play 0.75 A3)` by 
 -(.C4 .0 .E4 .0)   ; notes with rests between
 
 (let (𝄽 0)         ; same via a sheet-music rest
-  .C4 .𝄽 .E4 .𝄽 )
+  -(.C4 .𝄽 .E4 .𝄽))
 ```
 
 ## Evaluation
@@ -111,7 +111,7 @@ language-grammar
 Shape drives the dispatch:
 
 - A **string** is either<br>&nbsp;&nbsp;&nbsp;&nbsp;a `number` /when `parseFloat` consumes it, returned as-is/, or<br>&nbsp;&nbsp;&nbsp;&nbsp;a `name` /otherwise, looked up in the env and then the prelude/.
-- An **array** is either<br>&nbsp;&nbsp;&nbsp;&nbsp;a `let-form` /when the first element is `let`; binds names sequentially and evaluates the bodies in the new scope/, or<br>&nbsp;&nbsp;&nbsp;&nbsp;a `call` /otherwise; evaluates operands, looks up the operator, runs `fn(args, env)`/.
+- An **array** is either<br>&nbsp;&nbsp;&nbsp;&nbsp;a `let-form` /when the first element is `let`; binds names sequentially and evaluates the body in the new scope/, or<br>&nbsp;&nbsp;&nbsp;&nbsp;a `call` /otherwise; evaluates operands, looks up the operator, runs `fn(args, env)`/.
 
 What the evaluator walks is plain nested arrays. This Lyre expression:
 

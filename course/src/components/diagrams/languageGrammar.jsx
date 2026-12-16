@@ -72,7 +72,7 @@ const nodes = [
     id: 'let-form',
     type: 'multi',
     data: {
-      label: <TwoLineLabel top="let-form" bottom="(let bindings body+)" />,
+      label: <TwoLineLabel top="let-form" bottom="(let bindings body)" />,
       style: { ...twoLineBox, width: 168, height: H_LEAF },
     },
     position: { x: 279, y: LEVEL2_Y },
@@ -115,7 +115,7 @@ export const languageGrammar = {
     number: 'A string that parseFloat consumes. Returned as the numeric value',
     name: 'Any other string. Looked up in the current environment, then the prelude',
     array: 'Parentheses group a sequence of expressions. First element is the operator, rest are operands',
-    'let-form': 'The only special form. Binds names sequentially, evaluates bodies in the new scope',
+    'let-form': 'The only special form. Binds names sequentially, evaluates the body in the new scope',
     call: 'Function call. Evaluate operands, look up the operator, call with the evaluated args',
   },
   height: 200,

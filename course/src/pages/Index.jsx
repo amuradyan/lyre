@@ -94,11 +94,11 @@ const sections = [
   {
     key: 'bind',
     title: 'Name values',
-    starter: '(let\n  (wave triangle ; timbre\n   . 0.25        ; tick\n   𝄩 0)          ; rest\n\n  :C4 𝄩: .E4 | :G4 𝄩: .B4 |\n  :C4 .F4 ::𝄩 :G4)\n',
+    starter: '(let\n  (wave triangle ; timbre\n   . 0.25        ; tick\n   𝄩 0)          ; rest\n\n  -(:C4 𝄩: .E4 | :G4 𝄩: .B4 |\n    :C4 .F4 ::𝄩 :G4))\n',
     entries: [
       {
-        signature: '(let (name val ...) body ...)',
-        description: <>Binds names in a new scope. Shadows parent names if they exist. All body expressions are sequenced. Defaults: <code>. = 0.5s</code> <code>wave = sine</code> <code>attack = 0.005</code> <code>decay = 0</code> <code>sustain = 1</code> <code>release = 0.005</code></>,
+        signature: '(let (name val ...) body)',
+        description: <>Binds names in a new scope. Shadows parent names if they exist. The body is a single expression - wrap several in <code>-(...)</code> or <code>=(...)</code>. Defaults: <code>. = 0.5s</code> <code>wave = sine</code> <code>attack = 0.005</code> <code>decay = 0</code> <code>sustain = 1</code> <code>release = 0.005</code></>,
       },
     ],
   },
